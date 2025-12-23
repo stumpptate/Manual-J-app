@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manual J Load App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Manual J Load Calculator</header>
+
+<main>
+  <section class="card">
+    <h2>Design Conditions</h2>
+    <div class="grid">
+      <input id="tinCool" placeholder="Indoor Cool °F" value="75">
+      <input id="toutCool" placeholder="Outdoor Cool °F" value="95">
+      <input id="tinHeat" placeholder="Indoor Heat °F" value="70">
+      <input id="toutHeat" placeholder="Outdoor Heat °F" value="20">
+      <select id="infiltration">
+        <option value="0.3">Tight</option>
+        <option value="0.5" selected>Average</option>
+        <option value="0.7">Loose</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Add / Edit Room</h2>
+    <div class="grid">
+      <input id="roomName" placeholder="Room Name">
+      <input id="area" placeholder="Area (sqft)">
+      <input id="height" placeholder="Ceiling Height" value="8">
+      <input id="wallArea" placeholder="Wall Area">
+      <input id="wallR" placeholder="Wall R" value="13">
+      <input id="ceilR" placeholder="Ceiling R" value="38">
+      <input id="windowArea" placeholder="Window Area">
+      <input id="windowU" placeholder="Window U" value="0.35">
+      <input id="shgc" placeholder="SHGC" value="0.30">
+      <select id="orientation">
+        <option value="north">North</option>
+        <option value="east">East</option>
+        <option value="south">South</option>
+        <option value="west">West</option>
+      </select>
+    </div>
+    <button onclick="addRoom()">Save Room</button>
+  </section>
+
+  <section class="card">
+    <h2>Rooms</h2>
+    <ul id="roomList"></ul>
+    <button onclick="calculate()">Calculate Loads</button>
+  </section>
+
+  <section class="card">
+    <h2>Results</h2>
+    <pre id="output"></pre>
+  </section>
+</main>
+
+<script src="manualj.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Manual J Load Calculator",
+  "short_name": "Manual J",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f3c88",
+  "icons": []
+}
